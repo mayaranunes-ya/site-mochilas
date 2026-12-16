@@ -196,26 +196,141 @@ function createElement(tagName, className, text) {
     return element;
 }
 
+const productLightbox = document.querySelector('#product-lightbox');
+const lightboxImage = document.querySelector('#product-lightbox-image');
+const lightboxCaption = document.querySelector('#product-lightbox-caption');
+const lightboxPrevious = document.querySelector('.product-lightbox-previous');
+const lightboxNext = document.querySelector('.product-lightbox-next');
+let lightboxImages = [];
+let lightboxIndex = 0;
+
+function updateProductLightbox() {
+    const image = lightboxImages[lightboxIndex];
+    lightboxImage.src = image.src;
+    lightboxImage.alt = image.alt;
+    lightboxCaption.textContent = `${image.alt} (${lightboxIndex + 1} de ${lightboxImages.length})`;
+    const hasMultipleImages = lightboxImages.length > 1;
+    lightboxPrevious.hidden = !hasMultipleImages;
+    lightboxNext.hidden = !hasMultipleImages;
+}
+
+function openProductLightbox(images, index) {
+    lightboxImages = images;
+    lightboxIndex = index;
+    updateProductLightbox();
+    productLightbox.showModal();
+}
+
+function changeProductLightboxImage(direction) {
+    if (lightboxImages.length < 2) {
+        return;
+    }
+
+    lightboxIndex = (lightboxIndex + direction + lightboxImages.length) % lightboxImages.length;
+    updateProductLightbox();
+}
+
+function openSingleProductPhoto(button) {
+    const image = button.querySelector('img');
+    openProductLightbox([{
+        src: image.currentSrc || image.src,
+        alt: image.alt
+    }], 0);
+}
+
+document.addEventListener('click', (event) => {
+    const zoomButton = event.target.closest('.product-image-zoom');
+    if (zoomButton) {
+        openSingleProductPhoto(zoomButton);
+    }
+});
+
+lightboxPrevious.addEventListener('click', () => {
+    changeProductLightboxImage(-1);
+});
+
+lightboxNext.addEventListener('click', () => {
+    changeProductLightboxImage(1);
+});
+
+productLightbox.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+        event.preventDefault();
+        productLightbox.close();
+    } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        changeProductLightboxImage(-1);
+    } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        changeProductLightboxImage(1);
+    }
+});
+
+let lightboxPointerStart = null;
+productLightbox.addEventListener('pointerdown', (event) => {
+    if (lightboxImages.length > 1) {
+        lightboxPointerStart = event.target === lightboxImage ? event.clientX : null;
+    }
+});
+
+productLightbox.addEventListener('pointerup', (event) => {
+    if (lightboxPointerStart === null) {
+        return;
+    }
+
+    const distance = event.clientX - lightboxPointerStart;
+    lightboxPointerStart = null;
+
+    if (Math.abs(distance) > 45) {
+        changeProductLightboxImage(distance < 0 ? 1 : -1);
+    }
+});
+
+productLightbox.addEventListener('pointercancel', () => {
+    lightboxPointerStart = null;
+});
+
+document.querySelector('.product-lightbox-close').addEventListener('click', () => {
+    productLightbox.close();
+});
+
+productLightbox.addEventListener('click', (event) => {
+    if (event.target === productLightbox) {
+        productLightbox.close();
+    }
+});
+
 function createGallery(productTitle, images) {
     const gallery = createElement('div', 'product-gallery');
     const viewport = createElement('div', 'gallery-viewport');
     const track = createElement('div', 'gallery-track');
     const pagination = createElement('div', 'gallery-pagination');
+    const zoomImages = images.map((image) => ({
+        src: encodeURI(`assets/${image.file}`),
+        alt: `${productTitle} — ${image.angle.toLowerCase()}`
+    }));
 
     viewport.setAttribute('role', 'region');
     viewport.setAttribute('aria-label', `Fotos de ${productTitle}. Arraste para ver outros ângulos.`);
 
     images.forEach((image, index) => {
         const slide = createElement('figure', 'gallery-slide');
+        const zoomButton = createElement('button', 'gallery-image-zoom');
         const photo = document.createElement('img');
         const angle = createElement('figcaption', 'gallery-angle', image.angle);
 
-        photo.src = encodeURI(`assets/${image.file}`);
-        photo.alt = `${productTitle} — ${image.angle.toLowerCase()}`;
+        zoomButton.type = 'button';
+        zoomButton.setAttribute(
+            'aria-label',
+            `Ampliar foto: ${productTitle} — ${image.angle.toLowerCase()}`
+        );
+        photo.src = zoomImages[index].src;
+        photo.alt = zoomImages[index].alt;
         photo.loading = 'lazy';
         photo.decoding = 'async';
         photo.draggable = false;
-        slide.append(photo, angle);
+        zoomButton.appendChild(photo);
+        slide.append(zoomButton, angle);
         track.appendChild(slide);
 
         const dot = createElement('button', 'gallery-dot');
@@ -230,6 +345,8 @@ function createGallery(productTitle, images) {
 
     viewport.appendChild(track);
     gallery.append(viewport, pagination);
+
+    let dragMoved = false;
 
     if (images.length > 1) {
         const previous = createElement('button', 'gallery-arrow gallery-previous', '‹');
@@ -269,12 +386,16 @@ function createGallery(productTitle, images) {
             pointerStart = event.clientX;
             initialScroll = viewport.scrollLeft;
             dragging = true;
+            dragMoved = false;
             viewport.classList.add('is-dragging');
             viewport.setPointerCapture(event.pointerId);
         });
 
         viewport.addEventListener('pointermove', (event) => {
             if (dragging) {
+                if (Math.abs(event.clientX - pointerStart) > 5) {
+                    dragMoved = true;
+                }
                 viewport.scrollLeft = initialScroll - (event.clientX - pointerStart);
             }
         });
@@ -282,11 +403,31 @@ function createGallery(productTitle, images) {
         const stopDragging = () => {
             dragging = false;
             viewport.classList.remove('is-dragging');
+            if (dragMoved) {
+                window.setTimeout(() => {
+                    dragMoved = false;
+                }, 0);
+            }
         };
         viewport.addEventListener('pointerup', stopDragging);
         viewport.addEventListener('pointercancel', stopDragging);
         viewport.addEventListener('lostpointercapture', stopDragging);
     }
+
+    viewport.addEventListener('click', (event) => {
+        if (dragMoved) {
+            event.preventDefault();
+            event.stopPropagation();
+            dragMoved = false;
+            return;
+        }
+
+        const activeIndex = Math.min(
+            images.length - 1,
+            Math.round(viewport.scrollLeft / viewport.clientWidth)
+        );
+        openProductLightbox(zoomImages, activeIndex);
+    });
 
     if (images.length < 2) {
         pagination.hidden = true;

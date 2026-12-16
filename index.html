@@ -98,7 +98,11 @@
                 </div>
                 <div class="product-grid">
                     <article class="product-card">
-                        <div class="product-image"><img src="assets/nescesarie-preta.jpg" alt="Necessaire preta" loading="lazy"></div>
+                        <div class="product-image">
+                            <button class="product-image-zoom" type="button" aria-label="Ampliar foto da nécessaire preta">
+                                <img src="assets/nescesarie-preta.jpg" alt="Nécessaire preta" loading="lazy">
+                            </button>
+                        </div>
                         <div class="product-info"><span class="product-tag">Acessório</span><h4>Nécessaire preta</h4><p>Fale com o Maia pelo WhatsApp para consultar disponibilidade e valor.</p></div>
                     </article>
                 </div>
@@ -116,6 +120,16 @@
             </section>
         </section>
     </main>
+
+    <dialog class="product-lightbox" id="product-lightbox" aria-labelledby="product-lightbox-caption">
+        <button class="product-lightbox-close" type="button" aria-label="Fechar foto ampliada">×</button>
+        <button class="product-lightbox-nav product-lightbox-previous" type="button" aria-label="Foto anterior">‹</button>
+        <figure>
+            <img id="product-lightbox-image" alt="" draggable="false">
+            <figcaption id="product-lightbox-caption" aria-live="polite"></figcaption>
+        </figure>
+        <button class="product-lightbox-nav product-lightbox-next" type="button" aria-label="Próxima foto">›</button>
+    </dialog>
 
     <footer class="site-footer">
         <a class="footer-brand" href="#inicio">
@@ -147,9 +161,9 @@
 
             <div class="assistant-messages" id="assistant-messages" role="log" aria-live="polite" aria-relevant="additions text">
                 <div class="assistant-message assistant-message-bot">
-                    Olá! Sou o Maia. Escolha uma categoria ou digite o nome de um produto para ver a vitrine. Para consultar disponibilidade e valores, fale com o Maia pelo WhatsApp.
+                    Olá! Sou o Maia. Escolha uma categoria para ver os produtos disponíveis. Para consultar disponibilidade e valores, fale com o Maia pelo WhatsApp.
                 </div>
-                <p class="assistant-prompt">Como posso ajudar?</p>
+                <p class="assistant-prompt">Escolha uma categoria:</p>
                 <div class="assistant-quick-links" aria-label="Categorias">
                     <button type="button" data-category="mochilas">🎒 Mochilas</button>
                     <button type="button" data-category="bones">🧢 Bonés</button>
@@ -159,13 +173,6 @@
                 </div>
             </div>
 
-            <form class="assistant-form">
-                <label class="visually-hidden" for="assistant-question">Digite sua pergunta</label>
-                <input id="assistant-question" name="question" type="text" maxlength="160" placeholder="Digite sua pergunta..." autocomplete="off">
-                <button type="submit" aria-label="Enviar mensagem">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3-7-8-1Zm8 1 8-9" /></svg>
-                </button>
-            </form>
             <p class="assistant-disclaimer">Vendas presenciais. Consulte disponibilidade e valores pelo WhatsApp.</p>
         </section>
 

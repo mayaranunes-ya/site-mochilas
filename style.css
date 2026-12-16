@@ -523,12 +523,29 @@ p {
     transition: transform 300ms ease;
 }
 
+.gallery-image-zoom,
+.product-image-zoom {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.gallery-image-zoom {
+    position: absolute;
+    inset: 0;
+}
+
 .product-card:hover .gallery-slide img {
     transform: scale(1.035);
 }
 
 .gallery-angle {
     position: absolute;
+    z-index: 1;
     bottom: 11px;
     left: 11px;
     padding: 5px 9px;
@@ -611,6 +628,103 @@ p {
     object-fit: cover;
     object-position: center 72%;
     transition: transform 350ms ease;
+}
+
+.product-lightbox {
+    width: min(94vw, 980px);
+    max-width: none;
+    max-height: 92dvh;
+    padding: 44px 14px 14px;
+    border: 2px solid var(--yellow);
+    border-radius: 18px;
+    background: white;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+    color: var(--ink);
+}
+
+.product-lightbox::backdrop {
+    background: rgba(25, 20, 20, 0.8);
+}
+
+.product-lightbox figure {
+    display: grid;
+    width: 100%;
+    justify-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.product-lightbox img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(88dvh - 64px);
+    border-radius: 9px;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-drag: none;
+    object-fit: contain;
+}
+
+.product-lightbox-nav {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 50%;
+    background: var(--yellow);
+    color: var(--red-dark);
+    cursor: pointer;
+    font-size: 1.8rem;
+    line-height: 1;
+    transform: translateY(-50%);
+}
+
+.product-lightbox-nav:hover {
+    background: #ffdc72;
+}
+
+.product-lightbox-nav[hidden] {
+    display: none;
+}
+
+.product-lightbox-previous {
+    left: 8px;
+}
+
+.product-lightbox-next {
+    right: 8px;
+}
+
+.product-lightbox figcaption {
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+.product-lightbox-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--red);
+    color: white;
+    cursor: pointer;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+.product-lightbox-close:hover {
+    background: var(--red-dark);
 }
 
 .product-card:hover .product-image img {
@@ -1230,61 +1344,6 @@ p {
 
 .assistant-message-link:hover {
     background: #ffdc72;
-}
-
-.assistant-form {
-    display: flex;
-    gap: 8px;
-    padding: 11px 12px;
-    border-top: 1px solid #f0e9de;
-    background: white;
-}
-
-.assistant-form input {
-    width: 100%;
-    min-width: 0;
-    height: 43px;
-    padding: 0 13px;
-    border: 1px solid #e8e1d8;
-    border-radius: 999px;
-    background: #fffdfa;
-    color: var(--ink);
-    font: inherit;
-    font-size: 0.82rem;
-}
-
-.assistant-form input:focus {
-    border-color: var(--red);
-    outline: 2px solid rgba(201, 31, 50, 0.15);
-}
-
-.assistant-form button {
-    display: grid;
-    width: 43px;
-    height: 43px;
-    flex: 0 0 43px;
-    place-items: center;
-    border: 0;
-    border-radius: 50%;
-    background: var(--red);
-    color: white;
-    cursor: pointer;
-    transition: background 150ms ease, transform 150ms ease;
-}
-
-.assistant-form button:hover {
-    background: var(--red-dark);
-    transform: scale(1.05);
-}
-
-.assistant-form svg {
-    width: 19px;
-    height: 19px;
-    fill: none;
-    stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    stroke-width: 2;
 }
 
 .assistant-disclaimer {
