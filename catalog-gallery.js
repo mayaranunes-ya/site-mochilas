@@ -188,9 +188,17 @@ const productCatalog = {
         },
         {
             title: 'Viseira feminina',
-            description: 'Disponível nas cores azul, off-white, preta, rosa-bebê e rosa-choque.',
+            description: 'Disponível nas cores preta, azul, off-white, rosa-bebê e rosa-choque.',
             categoryLabel: 'Viseira',
             variants: [
+                {
+                    name: 'Preta',
+                    color: '#252525',
+                    images: [
+                        { file: 'VISEIRA FEMININA - PRETO- FRENTE.jpg', angle: 'Frente' },
+                        { file: 'VISEIRA FEMININA - PRETO- LADO.jpg', angle: 'Lateral' }
+                    ]
+                },
                 {
                     name: 'Azul',
                     color: '#2450b7',
@@ -205,14 +213,6 @@ const productCatalog = {
                     images: [
                         { file: 'VISEIRA FEMININA - OFF WHATE- FRENTE.jpg', angle: 'Frente' },
                         { file: 'VISEIRA FEMININA - OFF WHATE- LADO.jpg', angle: 'Lateral' }
-                    ]
-                },
-                {
-                    name: 'Preta',
-                    color: '#252525',
-                    images: [
-                        { file: 'VISEIRA FEMININA - PRETO- FRENTE.jpg', angle: 'Frente' },
-                        { file: 'VISEIRA FEMININA - PRETO- LADO.jpg', angle: 'Lateral' }
                     ]
                 },
                 {
