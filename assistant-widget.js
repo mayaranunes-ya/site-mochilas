@@ -11,8 +11,8 @@ if (assistant) {
             reply: 'Confira as mochilas disponíveis na vitrine. Fale com o Maia pelo WhatsApp para consultar cores, disponibilidade e valores.'
         },
         bones: {
-            label: 'Bonés',
-            reply: 'Confira os bonés disponíveis na vitrine. Fale com o Maia pelo WhatsApp para consultar cores, disponibilidade e valores.'
+            label: 'Bonés e viseiras',
+            reply: 'Confira os bonés e as viseiras disponíveis na vitrine. Fale com o Maia pelo WhatsApp para consultar cores, disponibilidade e valores.'
         },
         carteiras: {
             label: 'Carteiras',
@@ -24,7 +24,7 @@ if (assistant) {
         },
         cintos: {
             label: 'Cintos',
-            reply: 'Ainda não há fotos de cintos na vitrine. Fale com o Maia pelo WhatsApp para consultar modelos e valores.'
+            reply: 'Confira os cintos disponíveis na vitrine. Fale com o Maia pelo WhatsApp para consultar disponibilidade e valores.'
         }
     };
 

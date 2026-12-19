@@ -2,12 +2,40 @@ const productCatalog = {
     mochilas: [
         {
             title: 'Mochila modelo 1',
+            description: 'Disponível nas cores azul-escuro e preta.',
+            variants: [
+                {
+                    name: 'Azul-escuro',
+                    color: '#193b68',
+                    images: [
+                        { file: 'mochila modelo 1 -azul escuro- foto 1.jpg', angle: 'Frente' },
+                        { file: 'mochila modelo 1 -azul escuro- foto 2.jpg', angle: 'Lateral' }
+                    ]
+                },
+                {
+                    name: 'Preta',
+                    color: '#252525',
+                    images: [
+                        { file: 'mochila modelo 1 - preta - frente.jpg', angle: 'Frente' },
+                        { file: 'mochila modelo 1 - preta - lado.jpg', angle: 'Lateral' }
+                    ]
+                }
+            ]
+        },
+        {
+            title: 'Mochila feminina modelo 46',
+            description: 'Confira a frente, o verso, os detalhes e o estojo deste modelo.',
             variants: [{
                 name: 'Preta',
                 color: '#252525',
                 images: [
-                    { file: 'mochila modelo 1 - preta - frente.jpg', angle: 'Frente' },
-                    { file: 'mochila modelo 1 - preta - lado.jpg', angle: 'Lateral' }
+                    { file: 'mochila- modelo 46- preta feminina- frente.jpg', angle: 'Frente' },
+                    { file: 'mochila- modelo 46- preta feminina-lateral.jpg', angle: 'Lateral' },
+                    { file: 'mochila- modelo 46- preta feminina- parte de traz.jpg', angle: 'Parte de trás' },
+                    { file: 'mochila- modelo 46- preta feminina-detalhe das costas.jpg', angle: 'Detalhe das costas' },
+                    { file: 'mochila- modelo 46- preta feminina-estojo.jpg', angle: 'Estojo' },
+                    { file: 'mochila- modelo 46- preta feminina-estojo frente.jpg', angle: 'Estojo — frente' },
+                    { file: 'mochila- modelo 46- preta feminina-estojo lado.jpg', angle: 'Estojo — lateral' }
                 ]
             }]
         },
@@ -57,14 +85,6 @@ const productCatalog = {
         {
             title: 'Mochila modelo 55',
             variants: [
-                {
-                    name: 'Azul-escuro',
-                    color: '#193b68',
-                    images: [
-                        { file: 'mochila modelo 55 -azul escuro- foto 1.jpg', angle: 'Frente' },
-                        { file: 'mochila modelo 55 -azul escuro- foto 2.jpg', angle: 'Lateral' }
-                    ]
-                },
                 {
                     name: 'Preta',
                     color: '#252525',
@@ -165,6 +185,53 @@ const productCatalog = {
                     images: [{ file: 'bone modelo simples - rosa choque.jpg', angle: 'Frente' }]
                 }
             ]
+        },
+        {
+            title: 'Viseira feminina',
+            description: 'Disponível nas cores azul, off-white, preta, rosa-bebê e rosa-choque.',
+            categoryLabel: 'Viseira',
+            variants: [
+                {
+                    name: 'Azul',
+                    color: '#2450b7',
+                    images: [
+                        { file: 'VISEIRA FEMININA - AZUL- FRENTE.jpg', angle: 'Frente' },
+                        { file: 'VISEIRA FEMININA - AZUL- LADO.jpg', angle: 'Lateral' }
+                    ]
+                },
+                {
+                    name: 'Off-white',
+                    color: '#eee4d0',
+                    images: [
+                        { file: 'VISEIRA FEMININA - OFF WHATE- FRENTE.jpg', angle: 'Frente' },
+                        { file: 'VISEIRA FEMININA - OFF WHATE- LADO.jpg', angle: 'Lateral' }
+                    ]
+                },
+                {
+                    name: 'Preta',
+                    color: '#252525',
+                    images: [
+                        { file: 'VISEIRA FEMININA - PRETO- FRENTE.jpg', angle: 'Frente' },
+                        { file: 'VISEIRA FEMININA - PRETO- LADO.jpg', angle: 'Lateral' }
+                    ]
+                },
+                {
+                    name: 'Rosa-bebê',
+                    color: '#f2b4c6',
+                    images: [
+                        { file: 'VISEIRA FEMININA - ROSA BEBE- FRENTE.jpg', angle: 'Frente' },
+                        { file: 'VISEIRA FEMININA - ROSA BEBE- LADO.jpg', angle: 'Lateral' }
+                    ]
+                },
+                {
+                    name: 'Rosa-choque',
+                    color: '#ed1680',
+                    images: [
+                        { file: 'VISEIRA FEMININA - ROSA CHOQUE- FRENTE.jpg', angle: 'Frente' },
+                        { file: 'VISEIRA FEMININA - ROSA CHOQUE- LADO.jpg', angle: 'Lateral' }
+                    ]
+                }
+            ]
         }
     ],
     carteiras: [
@@ -177,6 +244,17 @@ const productCatalog = {
                     { file: 'carteira modelo 1 - foto 1.jpg', angle: 'Frente' },
                     { file: 'carteira modelo 1 - foto 2.jpg', angle: 'Interior e detalhes' }
                 ]
+            }]
+        }
+    ],
+    cintos: [
+        {
+            title: 'Cinto modelo simples',
+            imageFit: 'contain',
+            variants: [{
+                name: 'Preto',
+                color: '#252525',
+                images: [{ file: 'CINTO- MODELO SIMPLES.jpg', angle: 'Frente' }]
             }]
         }
     ]
@@ -478,9 +556,13 @@ function createColorSelector(product, gallery) {
 
 function renderProduct(product, categoryLabel) {
     const card = createElement('article', 'product-card');
+    if (product.imageFit === 'contain') {
+        card.classList.add('product-card--contain-images');
+    }
+
     const initialVariant = product.variants[0];
     let gallery = createGallery(product.title, initialVariant.images);
-    const tag = createElement('span', 'product-tag', categoryLabel);
+    const tag = createElement('span', 'product-tag', product.categoryLabel || categoryLabel);
     const title = createElement('h4', '', product.title);
     const description = createElement(
         'p',
@@ -513,7 +595,9 @@ document.querySelectorAll('[data-catalog-category]').forEach((grid) => {
         ? 'Boné'
         : category === 'carteiras'
             ? 'Carteira'
-            : 'Mochila';
+            : category === 'cintos'
+                ? 'Cinto'
+                : 'Mochila';
 
     products.forEach((product) => {
         grid.appendChild(renderProduct(product, label));
